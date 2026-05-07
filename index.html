@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JobShield AI - Fake Job Detection</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:#222;
+    }
+
+    header{
+      background:#0b5ed7;
+      color:white;
+      padding:20px;
+      text-align:center;
+    }
+
+    header h1{
+      font-size:32px;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:30px auto;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom:20px;
+    }
+
+    h2{
+      margin-bottom:15px;
+      color:#0b5ed7;
+    }
+
+    .form-group{
+      margin-bottom:15px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:5px;
+      font-weight:bold;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:8px;
+    }
+
+    button{
+      background:#0b5ed7;
+      color:white;
+      border:none;
+      padding:12px 20px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:#0849a5;
+    }
+
+    .result{
+      margin-top:20px;
+      padding:15px;
+      border-radius:10px;
+      font-weight:bold;
+    }
+
+    .safe{
+      background:#d4edda;
+      color:#155724;
+    }
+
+    .warning{
+      background:#fff3cd;
+      color:#856404;
+    }
+
+    .danger{
+      background:#f8d7da;
+      color:#721c24;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:20px;
+    }
+
+    .info-box{
+      background:#eef4ff;
+      padding:15px;
+      border-radius:10px;
+    }
+
+    footer{
+      text-align:center;
+      padding:20px;
+      margin-top:30px;
+      background:#0b5ed7;
+      color:white;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>JobShield AI</h1>
+  <p>Find Real Jobs, Avoid Fake Offers</p>
+</header>
+
+<div class="container">
+
+  <!-- Job Form -->
+  <div class="card">
+    <h2>Check Job Authenticity</h2>
+
+    <div class="form-group">
+      <label>Type of Job</label>
+      <select id="jobType">
+        <option>Full Time</option>
+        <option>Part Time</option>
+        <option>Internship</option>
+        <option>Remote</option>
+        <option>Freelance</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Job Name</label>
+      <input type="text" id="jobName" placeholder="Software Developer">
+    </div>
+
+    <div class="form-group">
+      <label>Company Name</label>
+      <input type="text" id="companyName" placeholder="ABC Technologies">
+    </div>
+
+    <div class="form-group">
+      <label>Company Location</label>
+      <input type="text" id="location" placeholder="Bangalore, India">
+    </div>
+
+    <div class="form-group">
+      <label>Government Certified?</label>
+      <select id="govt">
+        <option>Yes</option>
+        <option>No</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Company Environment</label>
+      <textarea id="environment" rows="3"
+      placeholder="Friendly workplace, supportive management"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Salary Offered</label>
+      <input type="text" id="salary" placeholder="₹50,000/month">
+    </div>
+
+    <div class="form-group">
+      <label>Working Hours</label>
+      <input type="text" id="hours" placeholder="9 AM - 6 PM">
+    </div>
+
+    <div class="form-group">
+      <label>Health Insurance Provided?</label>
+      <select id="insurance">
+        <option>Yes</option>
+        <option>No</option>
+      </select>
+    </div>
+
+    <button onclick="detectJob()">Check Job</button>
+
+    <div id="result"></div>
+  </div>
+
+  <!-- Company Information -->
+  <div class="grid">
+
+    <div class="card">
+      <h2>Company Data</h2>
+
+      <div class="info-box">
+        <p><strong>Company:</strong> ABC Technologies</p>
+        <p><strong>Industry:</strong> IT Services</p>
+        <p><strong>Employees:</strong> 500+</p>
+        <p><strong>Registration:</strong> MCA Verified</p>
+        <p><strong>Website:</strong> www.abctech.com</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Employee Reviews</h2>
+
+      <div class="info-box">
+        <p>⭐ 4.5/5 Workplace Rating</p>
+        <p>Good management and learning opportunities.</p>
+        <p>Salary paid on time.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Job Requirements</h2>
+
+      <div class="info-box">
+        <p>✔ Python</p>
+        <p>✔ JavaScript</p>
+        <p>✔ Communication Skills</p>
+        <p>✔ 1+ Years Experience</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Employee Benefits</h2>
+
+      <div class="info-box">
+        <p>✔ Health Insurance</p>
+        <p>✔ Accident Coverage</p>
+        <p>✔ Paid Leave</p>
+        <p>✔ Flexible Working Hours</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 JobShield AI | Fake Job Detection System</p>
+</footer>
+
+<script>
+
+function detectJob(){
+
+  const govt = document.getElementById("govt").value;
+  const insurance = document.getElementById("insurance").value;
+  const salary = document.getElementById("salary").value;
+
+  let resultBox = document.getElementById("result");
+
+  if(govt === "Yes" && insurance === "Yes"){
+    resultBox.innerHTML = `
+      <div class="result safe">
+        ✅ This job appears SAFE and VERIFIED.
+      </div>
+    `;
+  }
+
+  else if(govt === "No" && insurance === "No"){
+    resultBox.innerHTML = `
+      <div class="result danger">
+        ❌ Warning! This job may be FAKE or RISKY.
+      </div>
+    `;
+  }
+
+  else{
+    resultBox.innerHTML = `
+      <div class="result warning">
+        ⚠ This job needs further verification.
+      </div>
+    `;
+  }
+}
+
+</script>
+
+</body>
+</html>
